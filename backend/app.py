@@ -225,7 +225,7 @@ def health():
         "models": {
             "story": os.getenv("CLAUDE_STORY_MODEL", "claude-opus-5-5"),
             "fast": os.getenv("CLAUDE_FAST_MODEL", "claude-haiku-5-5"),
-            "image": os.getenv("IMAGE_MODEL", "gpt-image-1-mini"),
+            "image": os.getenv("IMAGE_MODEL", "gpt-image-2"),
         },
         "knowledge_base": {
             "women": len(KNOWLEDGE_BASE["women"]),

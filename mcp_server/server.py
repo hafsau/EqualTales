@@ -46,7 +46,7 @@ load_dotenv()
 STORY_MODEL = os.getenv("CLAUDE_STORY_MODEL", "claude-opus-5-5")   # writes the story
 FAST_MODEL = os.getenv("CLAUDE_FAST_MODEL", "claude-haiku-5-5")    # classify + QA
 STORY_EFFORT = os.getenv("CLAUDE_STORY_EFFORT", "medium")          # low | medium | high
-IMAGE_MODEL = os.getenv("IMAGE_MODEL", "gpt-image-1-mini")
+IMAGE_MODEL = os.getenv("IMAGE_MODEL", "gpt-image-2")
 
 # Models that accept server-side refusal fallbacks ("default" routing)
 _FALLBACK_MODELS = {"claude-opus-5-5", "claude-opus-5", "claude-fable-5-1", "claude-sonnet-5-5"}
@@ -554,7 +554,7 @@ Important: This is for a children's picture book about breaking gender stereotyp
             model=IMAGE_MODEL,
             prompt=prompt,
             size="1024x1024",
-            quality="medium",      # ~12s per image vs ~30s at the default quality
+            quality="medium",      # faster and cheaper than the default quality
             output_format="jpeg",  # smaller payload than PNG over SSE
             n=1,
         )
