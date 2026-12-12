@@ -23,5 +23,5 @@ services:
       - key: CLAUDE_FAST_MODEL
         value: claude-haiku-5-5
       - key: IMAGE_MODEL
-        value: gpt-image-1-mini
+        value: gpt-image-2
     healthCheckPath: /api/health

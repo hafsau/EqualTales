@@ -14,7 +14,7 @@ EqualTales is an AI-powered children's story engine for the **CreateHER Fest #75
 | Frontend | React 18 | CRA (react-scripts), port 3000 |
 | Story Generation | Claude Opus 5.5 via Anthropic API | `claude-opus-5-5` (env `CLAUDE_STORY_MODEL`), effort `medium` |
 | Classification/QA | Claude Haiku 5.5 via Anthropic API | `claude-haiku-5-5` (env `CLAUDE_FAST_MODEL`), effort `low` |
-| Illustrations | OpenAI `gpt-image-1-mini` | 1024x1024, medium quality, JPEG data URLs (env `IMAGE_MODEL`) |
+| Illustrations | OpenAI `gpt-image-2` | 1024x1024, medium quality, JPEG data URLs (env `IMAGE_MODEL`) |
 
 ## Hosted Backend
 
@@ -33,7 +33,7 @@ curl https://equaltales-api.onrender.com/api/health
 
 ### Pipeline Flow
 ```
-classify (Haiku) → match (local, <0.1s) → generate_story (Opus) → 5 illustrations IN PARALLEL (~12s) → verify (Haiku)
+classify (Haiku) → match (local, <0.1s) → generate_story (Opus) → 5 illustrations IN PARALLEL (~40s) → verify (Haiku)
 ```
 
 The backend runs all 5 illustrations concurrently using `ThreadPoolExecutor(max_workers=6)`.

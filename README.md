@@ -75,7 +75,7 @@ EqualTales generates personalized, illustrated children's stories that counter s
 | AI Agent | Goose + FastMCP | MCP tool orchestration |
 | Story Generation | Claude Opus 5.5 (`claude-opus-5-5`) via Anthropic API | High-quality creative writing |
 | Classification/QA | Claude Haiku 5.5 (`claude-haiku-5-5`) via Anthropic API | Fast analytical tasks |
-| Illustrations | OpenAI `gpt-image-1-mini` | Children's book watercolor style |
+| Illustrations | OpenAI `gpt-image-2` | Children's book watercolor style |
 
 ### Dependencies
 
@@ -125,7 +125,7 @@ react-scripts: 5.0.1
 │  │  │  2. match_real_woman     ──→ Local KB (50 women)│  │   │
 │  │  │  3. generate_story       ──→ Claude Opus 5.5    │  │   │
 │  │  │  4. verify_story         ──→ Claude Haiku 5.5   │  │   │
-│  │  │  5. generate_illustration──→ gpt-image-1-mini   │  │   │
+│  │  │  5. generate_illustration──→ gpt-image-2        │  │   │
 │  │  └─────────────────────────────────────────────────┘  │   │
 │  └───────────────────────────────────────────────────────┘   │
 └─────────────────────────┬───────────────────────────────────┘
@@ -133,7 +133,7 @@ react-scripts: 5.0.1
         ┌─────────────────┼─────────────────┐
         ▼                 ▼                 ▼
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
-│   Claude     │  │   Claude     │  │ gpt-image-1  │
+│   Claude     │  │   Claude     │  │ gpt-image-2  │
 │  Opus 5.5    │  │  Haiku 5.5   │  │   (OpenAI)   │
 │  (Stories)   │  │  (QA/Class)  │  │ (Illustrations)│
 │  Anthropic   │  │  Anthropic   │  │              │
@@ -167,7 +167,7 @@ extensions:
 | `match_real_woman` | Local KB | Find best-matching woman from 50-entry knowledge base | <0.1s |
 | `generate_story` | Claude Opus 5.5 | Create 5-page narrative with illustration descriptions (schema-enforced JSON) | slowest step |
 | `verify_story` | Claude Haiku 5.5 | QA check for stereotype reinforcement | fast |
-| `generate_illustration` | gpt-image-1-mini | Create watercolor children's book illustration | ~12s each, 5 in parallel |
+| `generate_illustration` | gpt-image-2 | Create watercolor children's book illustration | ~40s each, 5 in parallel |
 
 ### How Goose Orchestrates
 
